@@ -1,0 +1,14 @@
+{
+  "name": "auto-task-codex",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A local, quota-aware task queue for Codex CLI",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/*.test.js",
+    "queue": "node bin/queue.js"
+  }
+}

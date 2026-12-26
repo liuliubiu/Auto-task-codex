@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Codex · 任务队列</title>
+  <link rel="stylesheet" href="/style.css" />
+  <main>
+    <header>
+      <h1>Codex <span>任务队列</span></h1>
+      <button id="refresh">↻　刷新额度</button>
+    </header>
+    <div class="row">
+      <div id="notice" role="status">正在连接本机 Codex…</div>
+      <small id="countdown"></small>
+    </div>
+    <div class="grid" id="meters"></div>
+    <div class="grid body">
+      <section>
+        <h2>安排任务</h2>
+        <form id="form">
+          <label
+            >会话<select id="chat">
+              <option value="">新建会话</option>
+            </select></label
+          >
+          <div id="threadError"></div>
+          <label
+            >项目目录<input required id="cwd" placeholder="项目绝对路径"
+          /></label>
+          <label
+            >执行时机<select id="mode">
+              <option value="reset">下次五小时额度重置后</option>
+              <option value="available">有可用额度就执行</option>
+            </select></label
+          >
+          <label
+            >提示词<textarea
+              required
+              id="prompt"
+              maxlength="60000"
+              rows="7"
+              placeholder="描述任务、范围和验收标准…"
+            ></textarea>
+          </label>
+          <p>
+            任务将自动执行，可修改项目文件。续聊前请先结束该会话中正在进行的操作。
+          </p>
+          <button class="primary" id="add">＋　加入队列</button>
+        </form>
+      </section>
+      <section>
+        <header>
+          <h2>任务记录</h2>
+          <button id="pause">暂停队列</button>
+        </header>
+        <p>按加入顺序逐个运行已到期的任务。暂停仅影响尚未开始的任务。</p>
+        <div id="list"></div>
+      </section>
+    </div>
+    <footer>
+      可关闭网页。请保持调度进程运行、电脑唤醒、联网且 Codex CLI 已登录。
+    </footer>
+  </main>
+  <script src="/ui.js"></script>
+</html>
